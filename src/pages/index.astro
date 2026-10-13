@@ -1,11 +1,685 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const tattoos = [
+  {
+    image: "/images/blackwork/tatuaje-01.jpg",
+    category: "BLACKWORK",
+    alt: "Tatuaje blackwork en blanco y negro",
+  },
+  {
+    image: "/images/anime/tatuaje-03.jpg",
+    category: "ANIME",
+    alt: "Tatuaje inspirado en el anime en blanco y negro",
+  },
+  {
+    image: "/images/blackwork/tatuaje-02.jpg",
+    category: "BLACKWORK",
+    alt: "Diseño de tatuaje blackwork",
+  },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de tatuajes blackwork y anime en blanco y negro."
+    />
+    <meta name="theme-color" content="#080808" />
+    <title>YROME ZENIN — Tattoo Artist</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="logo" href="#home">YOUR NAME<span>®</span></a>
+
+      <nav class="navigation" aria-label="Navegación principal">
+        <a href="#works">WORK</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <a class="booking-link" href="#contact">BOOK A SESSION ↗</a>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-top">
+          <span>TATTOO ARTIST</span>
+          <span>BLACKWORK / ANIME</span>
+        </div>
+
+        <h1>
+          INK<br />
+          <span>IS</span> ART<span class="period">.</span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p>
+            Blackwork and anime tattoos.<br />
+            A collection of my work.
+          </p>
+
+          <a href="#works" class="explore-link">
+            EXPLORE WORKS <span>↓</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="featured" id="works">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">SELECTED WORKS</span>
+            <h2>THE ARCHIVE<span>.</span></h2>
+          </div>
+
+          <span class="counter" id="counter">01 / 03</span>
+        </div>
+
+        <div class="carousel" aria-label="Carrusel de tatuajes">
+          <button
+            class="carousel-arrow previous"
+            type="button"
+            aria-label="Tatuaje anterior"
+          >
+            ←
+          </button>
+
+          <div class="carousel-track" id="carouselTrack">
+            {tattoos.map((tattoo, index) => (
+              <article
+                class:list={[
+                  "tattoo-card",
+                  { active: index === 0 },
+                ]}
+                data-index={index}
+              >
+                <div class="tattoo-image">
+                  <img
+                    src={tattoo.image}
+                    alt={tattoo.alt}
+                    loading={index === 0 ? "eager" : "lazy"}
+                  />
+
+                  <span class="image-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div class="tattoo-caption">
+                  <span>{tattoo.category}</span>
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / {
+                      String(tattoos.length).padStart(2, "0")
+                    }
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <button
+            class="carousel-arrow next"
+            type="button"
+            aria-label="Tatuaje siguiente"
+          >
+            →
+          </button>
+        </div>
+
+        <div class="carousel-footer">
+          <span>SELECTED TATTOOS</span>
+
+          <div class="carousel-dots" id="carouselDots">
+            {tattoos.map((_, index) => (
+              <button
+                type="button"
+                class:list={[
+                  "dot",
+                  { active: index === 0 },
+                ]}
+                data-slide={index}
+                aria-label={`Mostrar tatuaje ${index + 1}`}
+                aria-pressed={index === 0 ? "true" : "false"}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <span class="eyebrow">A LITTLE ABOUT ME</span>
+
+        <h2>
+          BLACK INK.<br />
+          <span>PERSONAL ART.</span>
+        </h2>
+
+        <p>
+          Tattoo artist specialising in blackwork and anime
+          tattoos in black and white.
+        </p>
+      </section>
+
+      <section class="contact" id="contact">
+        <span class="eyebrow">HAVE AN IDEA?</span>
+
+        <h2>LET'S MAKE<br />IT REAL<span>.</span></h2>
+
+        <a
+          class="contact-link"
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          CONTACT ON INSTAGRAM ↗
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="logo" href="#home">YOUR NAME<span>®</span></a>
+
+      <span>BLACKWORK / ANIME</span>
+
+      <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+    background: #080808;
+  }
+
+  :global(body) {
+    margin: 0;
+    color: #f5f5f5;
+    background: #080808;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :global(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :global(button) {
+    font: inherit;
+  }
+
+  .header {
+    min-height: 78px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid #222;
+  }
+
+  .logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+  }
+
+  .logo span {
+    margin-left: 3px;
+    font-size: 10px;
+    vertical-align: top;
+  }
+
+  .navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .navigation a,
+  .booking-link,
+  .hero-top,
+  .hero-bottom,
+  .eyebrow,
+  .counter,
+  .tattoo-caption,
+  .carousel-footer,
+  .footer {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+  }
+
+  .navigation a,
+  .booking-link,
+  .contact-link {
+    transition: opacity 0.2s ease;
+  }
+
+  .navigation a:hover,
+  .booking-link:hover,
+  .contact-link:hover {
+    opacity: 0.55;
+  }
+
+  .booking-link {
+    border: 1px solid #444;
+    padding: 12px 15px;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 65px 8% 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-top,
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .hero-top {
+    color: #999;
+  }
+
+  .hero h1 {
+    margin: 40px 0;
+    font-size: clamp(100px, 20vw, 270px);
+    font-weight: 900;
+    letter-spacing: -0.095em;
+    line-height: 0.72;
+  }
+
+  .hero h1 > span:first-child {
+    color: #777;
+  }
+
+  .period,
+  .section-heading h2 span,
+  .contact h2 span {
+    color: #777;
+  }
+
+  .hero-bottom {
+    align-items: flex-end;
+    color: #aaa;
+    line-height: 1.8;
+  }
+
+  .hero-bottom p {
+    margin: 0;
+  }
+
+  .explore-link {
+    color: #f5f5f5;
+    white-space: nowrap;
+  }
+
+  .explore-link span {
+    margin-left: 12px;
+  }
+
+  .featured {
+    padding: 100px 6% 70px;
+    border-top: 1px solid #222;
+  }
+
+  .section-heading {
+    margin-bottom: 45px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .eyebrow {
+    color: #888;
+  }
+
+  .section-heading h2 {
+    margin: 12px 0 0;
+    font-size: clamp(34px, 6vw, 72px);
+    letter-spacing: -0.07em;
+    line-height: 0.95;
+  }
+
+  .counter {
+    padding-bottom: 5px;
+    color: #aaa;
+    white-space: nowrap;
+  }
+
+  .carousel {
+    position: relative;
+  }
+
+  .carousel-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+
+  .tattoo-card {
+    min-width: 0;
+    opacity: 0.52;
+    transition: opacity 0.3s ease;
+  }
+
+  .tattoo-card.active {
+    opacity: 1;
+  }
+
+  .tattoo-image {
+    position: relative;
+    height: clamp(250px, 42vw, 570px);
+    overflow: hidden;
+    background: #171717;
+  }
+
+  .tattoo-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .tattoo-card:hover .tattoo-image img {
+    transform: scale(1.025);
+  }
+
+  .image-number {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    font-size: 11px;
+  }
+
+  .tattoo-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 15px;
+    color: #aaa;
+    font-size: 9px;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 43%;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    color: #fff;
+    background: #080808;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .carousel-arrow:hover {
+    background: #292929;
+  }
+
+  .previous {
+    left: -20px;
+  }
+
+  .next {
+    right: -20px;
+  }
+
+  .carousel-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #888;
+  }
+
+  .carousel-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 22px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    background: #444;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: #fff;
+  }
+
+  .about {
+    padding: 110px 8%;
+    border-top: 1px solid #222;
+  }
+
+  .about h2,
+  .contact h2 {
+    margin: 35px 0;
+    font-size: clamp(48px, 10vw, 130px);
+    letter-spacing: -0.08em;
+    line-height: 0.9;
+  }
+
+  .about h2 span {
+    color: #777;
+  }
+
+  .about p {
+    max-width: 420px;
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .contact {
+    padding: 100px 8%;
+    border-top: 1px solid #222;
+    background: #0e0e0e;
+  }
+
+  .contact h2 {
+    margin-bottom: 45px;
+  }
+
+  .contact-link {
+    display: inline-block;
+    padding: 15px 18px;
+    border: 1px solid #555;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .footer {
+    min-height: 85px;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #999;
+    border-top: 1px solid #222;
+  }
+
+  .footer .logo {
+    color: #f5f5f5;
+  }
+
+  @media (max-width: 700px) {
+    .header {
+      min-height: 70px;
+      padding: 0 5%;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 16px;
+    }
+
+    .navigation {
+      gap: 14px;
+    }
+
+    .navigation a,
+    .booking-link {
+      font-size: 9px;
+    }
+
+    .booking-link {
+      padding: 9px;
+    }
+
+    .hero {
+      min-height: 500px;
+      padding: 55px 6% 35px;
+    }
+
+    .hero h1 {
+      font-size: clamp(90px, 23vw, 160px);
+    }
+
+    .hero-top,
+    .hero-bottom {
+      font-size: 9px;
+    }
+
+    .featured {
+      padding: 75px 6% 55px;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .carousel-track {
+      display: block;
+    }
+
+    .tattoo-card {
+      display: none;
+    }
+
+    .tattoo-card.active {
+      display: block;
+    }
+
+    .tattoo-image {
+      height: min(115vw, 560px);
+    }
+
+    .previous {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .about,
+    .contact {
+      padding: 75px 6%;
+    }
+
+    .footer {
+      flex-wrap: wrap;
+      font-size: 9px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<script>
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>(".tattoo-card"),
+  );
+
+  const dots = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".dot"),
+  );
+
+  const counter = document.querySelector<HTMLElement>("#counter");
+  const previousButton = document.querySelector<HTMLButtonElement>(".previous");
+  const nextButton = document.querySelector<HTMLButtonElement>(".next");
+
+  let currentIndex = 0;
+
+  function showSlide(index: number) {
+    currentIndex = (index + cards.length) % cards.length;
+
+    cards.forEach((card, i) => {
+      card.classList.toggle("active", i === currentIndex);
+    });
+
+    dots.forEach((dot, i) => {
+      const active = i === currentIndex;
+
+      dot.classList.toggle("active", active);
+      dot.setAttribute("aria-pressed", String(active));
+    });
+
+    if (counter) {
+      counter.textContent =
+        `${String(currentIndex + 1).padStart(2, "0")} / ` +
+        `${String(cards.length).padStart(2, "0")}`;
+    }
+  }
+
+  previousButton?.addEventListener("click", () => {
+    showSlide(currentIndex - 1);
+  });
+
+  nextButton?.addEventListener("click", () => {
+    showSlide(currentIndex + 1);
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      showSlide(currentIndex - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+      showSlide(currentIndex + 1);
+    }
+  });
+</script>
