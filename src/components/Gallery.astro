@@ -1,0 +1,542 @@
+---
+import { Picture, getImage } from "astro:assets";
+import { tattoos, categoryLabels, INSTAGRAM_URL, type Category } from "../data/tattoos";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const items = await Promise.all(
+  tattoos.map(async (tattoo, index) => {
+    const full = await getImage({ src: tattoo.image, width: 1400, format: "webp" });
+    return { ...tattoo, number: pad(index + 1), fullSrc: full.src };
+  }),
+);
+
+const total = pad(items.length);
+const filters: { value: "all" | Category; label: string; count: number }[] = [
+  { value: "all", label: "Todo", count: items.length },
+  ...(Object.keys(categoryLabels) as Category[]).map((value) => ({
+    value,
+    label: categoryLabels[value],
+    count: items.filter((item) => item.category === value).length,
+  })),
+];
+---
+
+<section class="work" id="trabajos" aria-labelledby="trabajos-title">
+  <div class="container">
+    <div class="work__head" data-reveal>
+      <div>
+        <p class="label">( 01 ) Trabajos</p>
+        <h2 id="trabajos-title" class="work__title">Portfolio<span class="dot">.</span></h2>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar por estilo">
+        {
+          filters.map((filter, i) => (
+            <button
+              type="button"
+              class="filter"
+              data-filter={filter.value}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {filter.label}
+              <span class="filter__count">{pad(filter.count)}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="grid" role="list">
+      {
+        items.map((item, index) => (
+          <li class="card" data-category={item.category} data-reveal style={`--delay:${(index % 4) * 80}ms`}>
+            <a
+              class="card__link"
+              href={item.postUrl || INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-index={index}
+              data-full={item.fullSrc}
+              data-title={item.title}
+              data-alt={item.alt}
+              data-meta={`${categoryLabels[item.category]} · ${item.placement}`}
+              data-number={item.number}
+              aria-label={`${item.title}, ${categoryLabels[item.category]}. Ampliar imagen`}
+            >
+              <div class="card__media">
+                <Picture
+                  src={item.image}
+                  alt={item.alt}
+                  formats={["avif", "webp"]}
+                  widths={[360, 540, 760]}
+                  sizes="(min-width: 1000px) 25vw, (min-width: 700px) 33vw, 50vw"
+                  loading={index < 4 ? "eager" : "lazy"}
+                />
+                <span class="card__zoom" aria-hidden="true">+</span>
+              </div>
+              <div class="card__caption">
+                <span class="card__number">{item.number}</span>
+                <span class="card__title">{item.title}</span>
+                <span class="card__cat">{categoryLabels[item.category]}</span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="work__foot" data-reveal>
+      <p class="label">Más trabajos y procesos en Instagram</p>
+      <a class="btn" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+        Ver todo en Instagram <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__inner">
+      <div class="lightbox__top">
+        <span class="label"><span id="lightbox-number">01</span> / {total}</span>
+        <button type="button" class="lightbox__close" data-close aria-label="Cerrar">Cerrar ✕</button>
+      </div>
+
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" src="" alt="" />
+      </figure>
+
+      <div class="lightbox__bottom">
+        <div>
+          <h3 id="lightbox-title" class="lightbox__title"></h3>
+          <p class="label" id="lightbox-meta"></p>
+        </div>
+        <div class="lightbox__actions">
+          <button type="button" class="lightbox__nav" data-step="-1" aria-label="Tatuaje anterior">←</button>
+          <button type="button" class="lightbox__nav" data-step="1" aria-label="Siguiente tatuaje">→</button>
+          <a class="btn btn--primary" id="lightbox-post" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Ver post <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .work {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .work__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .work__title {
+    margin-top: 1rem;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+  }
+
+  .dot {
+    color: var(--accent);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .filter:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  .filter[aria-pressed="true"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+
+  .filter__count {
+    opacity: 0.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .card__link {
+    display: block;
+  }
+
+  .card__media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .card__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      transform 0.8s var(--ease),
+      filter 0.5s ease;
+  }
+
+  .card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    pointer-events: none;
+  }
+
+  .card__zoom {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 1.25rem;
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s var(--ease);
+  }
+
+  .card__caption {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+  }
+
+  .card__number,
+  .card__cat {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card__link:hover .card__media :global(img) {
+      transform: scale(1.04);
+    }
+
+    .card__link:hover .card__zoom {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .card__link:focus-visible .card__zoom {
+    opacity: 1;
+    transform: none;
+  }
+
+  .work__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(8 8 8 / 0.97);
+    color: var(--text);
+  }
+
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+
+  .lightbox[open] {
+    animation: fade-in 0.35s ease;
+  }
+
+  .lightbox__inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    height: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 1rem var(--gutter) 1.5rem;
+  }
+
+  .lightbox__top,
+  .lightbox__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .lightbox__close {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .lightbox__close:hover {
+    color: var(--accent);
+  }
+
+  .lightbox__figure {
+    position: relative;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .lightbox__figure img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.25s ease;
+  }
+
+  .lightbox__figure img.is-loading {
+    opacity: 0.3;
+  }
+
+  .lightbox__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .lightbox__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lightbox__nav {
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .lightbox__nav:hover {
+    border-color: var(--text);
+    background: var(--surface-2);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 999px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 699px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card__caption {
+      grid-template-columns: auto 1fr;
+      gap: 0.2rem 0.6rem;
+    }
+
+    .card__cat {
+      display: none;
+    }
+
+    .card__title {
+      font-size: 1.1rem;
+    }
+
+    .lightbox__bottom {
+      align-items: flex-end;
+    }
+
+    .lightbox__actions {
+      width: 100%;
+    }
+
+    .lightbox__actions .btn {
+      flex: 1;
+    }
+  }
+</style>
+
+<script>
+  const cards = Array.from(document.querySelectorAll<HTMLLIElement>(".card"));
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter"));
+  const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+  const img = document.querySelector<HTMLImageElement>("#lightbox-img");
+  const title = document.querySelector<HTMLElement>("#lightbox-title");
+  const meta = document.querySelector<HTMLElement>("#lightbox-meta");
+  const number = document.querySelector<HTMLElement>("#lightbox-number");
+  const post = document.querySelector<HTMLAnchorElement>("#lightbox-post");
+
+  let current = 0;
+
+  // Filtros
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = button.dataset.filter;
+      filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      cards.forEach((card) => {
+        card.hidden = value !== "all" && card.dataset.category !== value;
+        card.classList.add("is-visible");
+      });
+    });
+  });
+
+  const visibleLinks = () =>
+    cards.filter((card) => !card.hidden).map((card) => card.querySelector<HTMLAnchorElement>(".card__link")!);
+
+  function show(link: HTMLAnchorElement) {
+    if (!img || !title || !meta || !number || !post) return;
+    const d = link.dataset;
+    img.classList.add("is-loading");
+    img.onload = () => img.classList.remove("is-loading");
+    img.src = d.full ?? "";
+    img.alt = d.alt ?? "";
+    title.textContent = d.title ?? "";
+    meta.textContent = d.meta ?? "";
+    number.textContent = d.number ?? "";
+    post.href = link.href;
+    current = Number(d.index);
+  }
+
+  function step(amount: number) {
+    const links = visibleLinks();
+    const position = links.findIndex((link) => Number(link.dataset.index) === current);
+    const next = links[(position + amount + links.length) % links.length];
+    if (next) show(next);
+  }
+
+  cards.forEach((card) => {
+    const link = card.querySelector<HTMLAnchorElement>(".card__link");
+    link?.addEventListener("click", (event) => {
+      if (!dialog || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(link);
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  dialog?.addEventListener("close", () => {
+    document.body.style.overflow = "";
+    const link = document.querySelector<HTMLAnchorElement>(`.card__link[data-index="${current}"]`);
+    link?.focus({ preventScroll: true });
+  });
+
+  dialog?.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
+  dialog?.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((button) => {
+    button.addEventListener("click", () => step(Number(button.dataset.step)));
+  });
+
+  // Clic fuera de la imagen para cerrar
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog || (event.target as HTMLElement).classList.contains("lightbox__figure")) {
+      dialog.close();
+    }
+  });
+
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
+  });
+
+  // Deslizar en móvil
+  let touchX = 0;
+  dialog?.addEventListener("touchstart", (event) => (touchX = event.touches[0].clientX), { passive: true });
+  dialog?.addEventListener(
+    "touchend",
+    (event) => {
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
+</script>

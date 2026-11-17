@@ -1,866 +1,620 @@
 ---
-const tattoos = [
+import { Picture } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Gallery from "../components/Gallery.astro";
+import heroImage from "../assets/tattoos/tatuaje-02.jpg";
+import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from "../data/tattoos";
+
+const styles = ["Blackwork", "Anime", "Linework", "Dotwork", "Diseños propios", "Tarragona"];
+
+const specialties = [
+  { title: "Blackwork", text: "Negros sólidos, contraste fuerte y piezas que se leen de lejos." },
+  { title: "Anime y manga", text: "Tus personajes favoritos llevados a la piel en blanco y negro." },
+  { title: "Floral y dotwork", text: "Flores, línea fina y sombreado en puntillismo." },
+  { title: "Diseño a medida", text: "Cada diseño parte de tu idea y de la zona donde va a ir." },
+];
+
+const steps = [
   {
-    image: "/images/ANIME/tatuaje-01.JPG",
-    alt: "Tatuaje de Rome Zenin número 1",
-    postUrl: "https://www.instagram.com/adrink.tattoo/p/Dd1qEf5jMNL/",
+    title: "Escríbeme",
+    text: "Mándame un mensaje por Instagram con tu idea, referencias, la zona del cuerpo y un tamaño aproximado.",
   },
   {
-    image: "/images/ANIME/tatuaje-02.JPG",
-    alt: "Tatuaje de Rome Zenin número 2",
-    postUrl: "https://www.instagram.com/adrink.tattoo/p/DX9FtX9DA2l/",
+    title: "Diseño",
+    text: "Preparo un diseño a tu medida y lo ajustamos juntos hasta que sea exactamente lo que quieres.",
   },
   {
-    image: "/images/ANIME/tatuaje-03.JPG",
-    alt: "Tatuaje de Rome Zenin número 3",
-    postUrl: "https://www.instagram.com/adrink.tattoo/reel/DeUotO-ME_d/",
+    title: "Cita",
+    text: "Te paso presupuesto y fijamos el día de la sesión.",
   },
   {
-    image: "/images/ANIME/tatuaje-04.JPG",
-    alt: "Tatuaje de Rome Zenin número 4",
-    postUrl: "https://www.instagram.com/adrink.tattoo/reel/DecgpEoMG2c/",
-  },
-  {
-    image: "/images/ANIME/tatuaje-05.JPG",
-    alt: "Tatuaje de Rome Zenin número 5",
-    postUrl: "https://www.instagram.com/adrink.tattoo/p/DZDWQB_DML9/",
-  },
-  {
-    image: "/images/ANIME/tatuaje-06.JPG",
-    alt: "Tatuaje de Rome Zenin número 6",
-    postUrl: "https://www.instagram.com/adrink.tattoo/p/DZh3uerjJXK/",
-  },
-  {
-    image: "/images/ANIME/tatuaje-07.JPG",
-    alt: "Tatuaje de Rome Zenin número 7",
-    postUrl: "https://www.instagram.com/adrink.tattoo/p/DZDWQB_DML9/",
-  },
-  {
-    image: "/images/ANIME/tatuaje-08.JPG",
-    alt: "Tatuaje de Rome Zenin número 8",
-    postUrl: "https://www.instagram.com/adrink.tattoo/p/DZDWQB_DML9/",
+    title: "Sesión y cuidados",
+    text: "Tatuamos con calma y te explico los cuidados para que cure perfecto.",
   },
 ];
+
+const year = new Date().getFullYear();
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <meta
-    name="description"
-    content="Rome Zenin, tatuador especializado en blackwork y anime en blanco y negro en Tarragona. Descubre mis trabajos y contacta conmigo para reservar tu tatuaje."
-  />
-
-  <meta name="theme-color" content="#080808" />
-
-  <title>Rome Zenin — Tatuador en Tarragona</title>
-</head> 
-
-  <body>
-    <header class="header">
-      <a class="logo" href="#home">ROME ZENIN<span>®</span></a>
-
-      <nav class="navigation" aria-label="Navegación principal">
-        <a href="#works">WORK</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact">CONTACT</a>
-      </nav>
-
-<a
-  class="booking-link"
-  href="https://www.instagram.com/adrink.tattoo/"
-  target="_blank"
-  rel="noopener noreferrer"
+<Layout
+  title="Rome Zenin — Tatuador de blackwork y anime en Tarragona"
+  description="Rome Zenin, tatuador en Tarragona especializado en blackwork y anime en blanco y negro. Mira mis trabajos y reserva tu tatuaje por Instagram."
 >
-  RESERVAR ↗
-</a>    </header>
+  <Header />
 
-    <main>
-      <section class="hero" id="home">
-  <div class="hero-top">
-    <span>TATUADOR</span>
-    <span>TARRAGONA, ESPAÑA</span>
-  </div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="label hero__eyebrow" data-reveal>
+            <span class="pulse" aria-hidden="true"></span> Tatuador · Tarragona, España
+          </p>
 
-  <h1>
-    ROME<br />
-    ZENIN<span class="period">.</span>
-  </h1>
+          <h1 class="hero__title" data-reveal style="--delay:80ms">
+            <span>Rome</span>
+            <span>Zenin<span class="dot">.</span></span>
+          </h1>
 
-  <div class="hero-bottom">
-    <p>
-      Tatuajes blackwork y anime<br />
-      en blanco y negro.
-    </p>
+          <p class="hero__lead" data-reveal style="--delay:160ms">
+            Blackwork y anime en blanco y negro. Diseños propios, línea limpia y negros sólidos.
+          </p>
 
-    <a href="#works" class="explore-link">
-      VER TRABAJOS <span>↓</span>
-    </a>
-  </div>
-</section>
+          <div class="hero__actions" data-reveal style="--delay:240ms">
+            <a class="btn btn--primary" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              Reservar por Instagram <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn" href="#trabajos">Ver trabajos <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
 
-      <section class="featured" id="works">
-  <div class="section-heading">
-    <div>
-      <span class="eyebrow">MI TRABAJO</span>
-      <h2>PORTFOLIO<span>.</span></h2>
+        <figure class="hero__media" data-reveal style="--delay:120ms">
+          <div class="hero__frame">
+            <Picture
+              src={heroImage}
+              alt="Tatuaje de Rome Zenin: personaje anime con máscara de zorro kitsune roja en el hombro"
+              formats={["avif", "webp"]}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 900px) 38vw, 90vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <span class="hanko" aria-hidden="true">ゼニン</span>
+          <figcaption class="label">Obra destacada — Máscara kitsune</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CINTA DE ESTILOS -->
+    <div class="ticker" aria-label={`Estilos: ${styles.join(", ")}`}>
+      <div class="ticker__track" aria-hidden="true">
+        {
+          [0, 1].map(() => (
+            <div class="ticker__group">
+              {styles.map((style) => (
+                <span class="ticker__item">
+                  {style}
+                  <span class="ticker__star">✶</span>
+                </span>
+              ))}
+            </div>
+          ))
+        }
+      </div>
     </div>
 
-    <span class="counter">TATUAJES / 08</span>
-  </div>
+    <!-- TRABAJOS -->
+    <Gallery />
 
-  <div class="marquee" aria-label="Galería de tatuajes">
-    <div class="marquee-track">
-      {tattoos.map((tattoo, index) => (
-        <a
-          class="marquee-card"
-          href={tattoo.postUrl || "https://www.instagram.com/adrink.tattoo/"}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Ver publicación de Instagram: ${tattoo.alt}`}
-        >
-          <div class="tattoo-image">
-            <img
-              src={tattoo.image}
-              alt={tattoo.alt}
-              loading={index < 4 ? "eager" : "lazy"}
-            />
+    <!-- SOBRE MÍ -->
+    <section class="about" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container about__grid">
+        <div data-reveal>
+          <p class="label">( 02 ) Sobre mí</p>
+          <h2 id="sobre-mi-title" class="about__title">
+            Línea limpia.<br />
+            Negro sólido.<br />
+            <span class="muted">Personalidad.</span>
+          </h2>
+        </div>
 
-            <span class="image-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+        <div class="about__body">
+          <p class="about__intro" data-reveal>
+            Soy Adrian, tatuador en Tarragona y la persona detrás de Rome Zenin. Mi trabajo se centra en el
+            blackwork y el anime en blanco y negro: ilustración, contraste y personalidad en cada diseño.
+          </p>
+
+          <ul class="specialties" role="list">
+            {
+              specialties.map((item, i) => (
+                <li class="specialty" data-reveal style={`--delay:${i * 70}ms`}>
+                  <span class="specialty__num">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 class="specialty__title">{item.title}</h3>
+                  <p class="specialty__text">{item.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="process" id="proceso" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="process__head" data-reveal>
+          <p class="label">( 03 ) Proceso</p>
+          <h2 id="proceso-title" class="process__title">Cómo reservar<span class="dot">.</span></h2>
+        </div>
+
+        <ol class="steps" role="list">
+          {
+            steps.map((step, i) => (
+              <li class="step" data-reveal style={`--delay:${i * 90}ms`}>
+                <span class="step__num">{String(i + 1).padStart(2, "0")}</span>
+                <h3 class="step__title">{step.title}</h3>
+                <p class="step__text">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <p class="label" data-reveal>( 04 ) ¿Tienes una idea?</p>
+
+        <h2 id="contacto-title" class="contact__title" data-reveal style="--delay:80ms">
+          Vamos a<br />tatuarla<span class="dot">.</span>
+        </h2>
+
+        <div class="contact__row" data-reveal style="--delay:160ms">
+          <p class="contact__text">
+            Escríbeme por Instagram con tu idea y te respondo con propuesta, presupuesto y fechas.
+          </p>
+          <a class="btn btn--primary btn--big" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Escribir a {INSTAGRAM_HANDLE} <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <dl class="details" data-reveal style="--delay:220ms">
+          <div>
+            <dt class="label">Instagram</dt>
+            <dd><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{INSTAGRAM_HANDLE}</a></dd>
           </div>
-
-          <div class="tattoo-caption">
-            <span>ROME ZENIN</span>
-            <span>{String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <dt class="label">Ubicación</dt>
+            <dd>Tarragona, España</dd>
           </div>
-        </a>
-      ))}
-
-      <!-- Segunda copia para conseguir un desplazamiento continuo -->
-      {tattoos.map((tattoo, index) => (
-        <a
-          class="marquee-card"
-          href={tattoo.postUrl || "https://www.instagram.com/adrink.tattoo/"}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-hidden="true"
-          tabindex="-1"
-        >
-          <div class="tattoo-image">
-            <img
-              src={tattoo.image}
-              alt=""
-              loading="lazy"
-            />
-
-            <span class="image-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+          <div>
+            <dt class="label">Estilos</dt>
+            <dd>Blackwork · Anime</dd>
           </div>
+        </dl>
+      </div>
+    </section>
+  </main>
 
-          <div class="tattoo-caption">
-            <span>ROME ZENIN</span>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-          </div>
-        </a>
-      ))}
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__logo" href="#inicio">ROME ZENIN<span aria-hidden="true">®</span></a>
+      <span class="label">© {year} · Tatuajes en Tarragona</span>
+      <a class="label footer__top" href="#inicio">Volver arriba ↑</a>
     </div>
-  </div>
-
-  <div class="marquee-footer">
-    <span>BLACKWORK / ANIME</span>
-    <span>EXPLORE THE WORKS ↗</span>
-  </div>
-</section>
-
-      <section class="about" id="about">
-  <span class="eyebrow">SOBRE MÍ</span>
-
-  <h2>
-    ROME ZENIN<span>.</span><br />
-    <span>TATUADOR.</span>
-  </h2>
-
-  <p>
-    Soy Adrian, tatuador en Tarragona.
-    Mi trabajo se centra en el blackwork y el anime
-    en blanco y negro, combinando ilustración,
-    contraste y personalidad en cada diseño.
-  </p>
-
-  <a
-    class="contact-link"
-    href="https://www.instagram.com/adrink.tattoo/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    CONÓCEME EN INSTAGRAM ↗
-  </a>
-</section>
-
-      <section class="contact" id="contact">
-  <span class="eyebrow">¿TIENES UNA IDEA?</span>
-
-  <h2>
-    VAMOS A<br />
-    TATUARLA<span>.</span>
-  </h2>
-
-  <p>
-    ¿Quieres hacerte un tatuaje?
-    Escríbeme por Instagram y hablamos de tu idea.
-  </p>
-
-  <a
-    class="contact-link"
-    href="https://www.instagram.com/adrink.tattoo/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    RESERVAR POR INSTAGRAM ↗
-  </a>
-</section>
-    </main>
-
-    <footer class="footer">
-      <a class="logo" href="#home">YOUR NAME<span>®</span></a>
-
-      <span>BLACKWORK / ANIME</span>
-
-      <a href="#home">BACK TO TOP ↑</a>
-    </footer>
-  </body>
-</html>
+  </footer>
+</Layout>
 
 <style>
-  :global(*) {
-    box-sizing: border-box;
+  .dot {
+    color: var(--accent);
   }
 
-  :global(html) {
-    scroll-behavior: smooth;
-    background: #080808;
+  .muted {
+    color: var(--muted);
   }
 
-  :global(body) {
-    margin: 0;
-    color: #f5f5f5;
-    background: #080808;
-    font-family: Arial, Helvetica, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  :global(a) {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  :global(button) {
-    font: inherit;
-  }
-
-  .header {
-    min-height: 78px;
-    padding: 0 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    border-bottom: 1px solid #222;
-  }
-
-  .logo {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    white-space: nowrap;
-  }
-
-  .logo span {
-    margin-left: 3px;
-    font-size: 10px;
-    vertical-align: top;
-  }
-
-  .navigation {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .navigation a,
-  .booking-link,
-  .hero-top,
-  .hero-bottom,
-  .eyebrow,
-  .counter,
-  .tattoo-caption,
-  .carousel-footer,
-  .footer {
-    font-size: 10px;
-    letter-spacing: 1.3px;
-  }
-
-  .navigation a,
-  .booking-link,
-  .contact-link {
-    transition: opacity 0.2s ease;
-  }
-
-  .navigation a:hover,
-  .booking-link:hover,
-  .contact-link:hover {
-    opacity: 0.55;
-  }
-
-  .booking-link {
-    border: 1px solid #444;
-    padding: 12px 15px;
-    white-space: nowrap;
-  }
-
+  /* HERO */
   .hero {
-    min-height: 620px;
-    padding: 65px 8% 45px;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 5rem);
+    min-height: calc(100svh - 4.5rem - 6rem);
+  }
+
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .pulse {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgb(216 40 26 / 0.6);
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    70%,
+    100% {
+      box-shadow: 0 0 0 10px rgb(216 40 26 / 0);
+    }
+  }
+
+  .hero__title {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    margin: clamp(1.25rem, 3vw, 2rem) 0 clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(6rem, 17vw, 16.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.015em;
   }
 
-  .hero-top,
-  .hero-bottom {
+  .hero__lead {
+    max-width: 30rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .hero__actions {
     display: flex;
-    justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
   }
 
-  .hero-top {
-    color: #999;
-  }
-
-  .hero h1 {
-    margin: 40px 0;
-    font-size: clamp(100px, 20vw, 270px);
-    font-weight: 900;
-    letter-spacing: -0.095em;
-    line-height: 0.72;
-  }
-
-  .hero h1 > span:first-child {
-    color: #777;
-  }
-
-  .period,
-  .section-heading h2 span,
-  .contact h2 span {
-    color: #777;
-  }
-
-  .hero-bottom {
-    align-items: flex-end;
-    color: #aaa;
-    line-height: 1.8;
-  }
-
-  .hero-bottom p {
+  .hero__media {
+    position: relative;
     margin: 0;
   }
 
-  .explore-link {
-    color: #f5f5f5;
-    white-space: nowrap;
-  }
-
-  .explore-link span {
-    margin-left: 12px;
-  }
-
-  .featured {
-    padding: 100px 6% 70px;
-    border-top: 1px solid #222;
-  }
-
-  .section-heading {
-    margin-bottom: 45px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .eyebrow {
-    color: #888;
-  }
-
-  .section-heading h2 {
-    margin: 12px 0 0;
-    font-size: clamp(34px, 6vw, 72px);
-    letter-spacing: -0.07em;
-    line-height: 0.95;
-  }
-
-  .counter {
-    padding-bottom: 5px;
-    color: #aaa;
-    white-space: nowrap;
-  }
-
-  .tattoo-card.active {
-    opacity: 1;
-  }
-
-  .tattoo-image {
-    position: relative;
-    height: clamp(250px, 42vw, 570px);
+  .hero__frame {
+    aspect-ratio: 3 / 4;
     overflow: hidden;
-    background: #171717;
+    background: var(--surface);
   }
 
-  .tattoo-image img {
+  .hero__frame :global(img) {
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
-    transition: transform 0.5s ease;
   }
 
-  .tattoo-card:hover .tattoo-image img {
-    transform: scale(1.025);
-  }
-
-  .image-number {
+  .hanko {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    font-size: 11px;
+    left: -1.25rem;
+    bottom: 3.5rem;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    padding: 0.7rem 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    writing-mode: vertical-rl;
+    transform: rotate(-3deg);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
   }
 
-  .tattoo-caption {
+  .hero__media figcaption {
+    margin-top: 0.85rem;
+    text-align: right;
+  }
+
+  /* CINTA */
+  .ticker {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .ticker__track {
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 15px;
-    color: #aaa;
-    font-size: 9px;
+    width: max-content;
+    animation: ticker 32s linear infinite;
   }
 
-  .carousel-arrow:hover {
-    background: #292929;
-  }
-
-  .previous {
-    left: -20px;
-  }
-
-  .next {
-    right: -20px;
-  }
-
-  .carousel-footer {
-    margin-top: 30px;
+  .ticker__group {
     display: flex;
-    justify-content: space-between;
+  }
+
+  .ticker__item {
+    display: inline-flex;
     align-items: center;
-    color: #888;
+    gap: 2rem;
+    padding: 1.1rem 1rem 1.1rem 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .dot {
-    width: 22px;
-    height: 3px;
-    padding: 0;
-    border: 0;
-    background: #444;
-    cursor: pointer;
+  .ticker__star {
+    color: var(--accent);
+    font-size: 0.6em;
   }
 
-  .dot.active {
-    background: #fff;
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
   }
 
+  /* SOBRE MÍ */
   .about {
-    padding: 110px 8%;
-    border-top: 1px solid #222;
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-top: 1px solid var(--line);
   }
 
-  .about h2,
-  .contact h2 {
-    margin: 35px 0;
-    font-size: clamp(48px, 10vw, 130px);
-    letter-spacing: -0.08em;
-    line-height: 0.9;
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
   }
 
-  .about h2 span {
-    color: #777;
+  .about__title {
+    margin-top: 1rem;
+    font-size: clamp(3rem, 7vw, 6.5rem);
   }
 
-  .about p {
-    max-width: 420px;
-    color: #999;
-    font-size: 14px;
-    line-height: 1.8;
+  .about__intro {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    line-height: 1.55;
   }
 
+  .specialties {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .specialty {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .specialty__num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  .specialty__title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .specialty__text {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* PROCESO */
+  .process {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .process__title {
+    margin-top: 1rem;
+    font-size: clamp(3rem, 8vw, 7rem);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    background: var(--surface);
+    transition: background-color 0.3s ease;
+  }
+
+  .step:hover {
+    background: var(--surface-2);
+  }
+
+  .step__num {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    transition: -webkit-text-stroke-color 0.3s ease;
+  }
+
+  .step:hover .step__num {
+    -webkit-text-stroke-color: var(--accent);
+  }
+
+  .step__title {
+    padding-top: 1.5rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .step__text {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* CONTACTO */
   .contact {
-    padding: 100px 8%;
-    border-top: 1px solid #222;
-    background: #0e0e0e;
+    padding-block: clamp(5rem, 12vw, 10rem) clamp(4rem, 8vw, 6rem);
+    border-top: 1px solid var(--line);
   }
 
-  .contact h2 {
-    margin-bottom: 45px;
+  .contact__title {
+    margin: 1.25rem 0 clamp(2rem, 4vw, 3rem);
+    font-size: clamp(4.5rem, 15vw, 14rem);
+    line-height: 0.82;
   }
 
-  .contact-link {
-    display: inline-block;
-    padding: 15px 18px;
-    border: 1px solid #555;
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-
-  .footer {
-    min-height: 85px;
-    padding: 25px 6%;
+  .contact__row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    color: #999;
-    border-top: 1px solid #222;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
   }
 
-  .footer .logo {
-    color: #f5f5f5;
+  .contact__text {
+    max-width: 28rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    color: var(--muted);
   }
 
-  @media (max-width: 700px) {
-    .header {
-      min-height: 70px;
-      padding: 0 5%;
-      flex-wrap: wrap;
-      gap: 12px;
+  .btn--big {
+    min-height: 4rem;
+    padding: 0 2rem;
+    font-size: 0.875rem;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 0;
+  }
+
+  .details dd {
+    margin: 0.4rem 0 0;
+    font-size: 1.05rem;
+  }
+
+  .details a {
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.2s ease;
+  }
+
+  .details a:hover {
+    border-color: var(--accent);
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    min-height: 5.5rem;
+    padding-block: 1.5rem;
+  }
+
+  .footer__logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 900;
+  }
+
+  .footer__logo span {
+    font-size: 0.6em;
+    vertical-align: top;
+    color: var(--accent);
+  }
+
+  .footer__top {
+    transition: color 0.2s ease;
+  }
+
+  .footer__top:hover {
+    color: var(--text);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 899px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
     }
 
-    .logo {
-      font-size: 16px;
+    .hero__media {
+      max-width: 34rem;
+      margin-left: 1.25rem;
     }
 
-    .navigation {
-      gap: 14px;
+    .about__grid {
+      grid-template-columns: 1fr;
     }
 
-    .navigation a,
-    .booking-link {
-      font-size: 9px;
-    }
-
-    .booking-link {
-      padding: 9px;
-    }
-
-    .hero {
-      min-height: 500px;
-      padding: 55px 6% 35px;
-    }
-
-    .hero h1 {
-      font-size: clamp(90px, 23vw, 160px);
-    }
-
-    .hero-top,
-    .hero-bottom {
-      font-size: 9px;
-    }
-
-    .featured {
-      padding: 75px 6% 55px;
-    }
-
-    .section-heading {
-      margin-bottom: 30px;
-    }
-
-    .carousel-track {
-      display: block;
-    }
-
-    .tattoo-card {
-      display: none;
-    }
-
-    .tattoo-card.active {
-      display: block;
-    }
-
-    .tattoo-image {
-      height: min(115vw, 560px);
-    }
-
-    .previous {
-      left: 10px;
-    }
-
-    .next {
-      right: 10px;
-    }
-
-    .about,
-    .contact {
-      padding: 75px 6%;
-    }
-
-    .footer {
-      flex-wrap: wrap;
-      font-size: 9px;
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) {
-      scroll-behavior: auto;
+  @media (max-width: 599px) {
+    .hero__title {
+      font-size: clamp(5.5rem, 31vw, 9rem);
     }
 
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+
+    .specialty {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+
+    .specialty__text {
+      grid-column: 2;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .step__title {
+      padding-top: 1rem;
+    }
+
+    .contact__row .btn {
+      width: 100%;
+    }
+
+    .details {
+      grid-template-columns: 1fr;
     }
   }
-  /* GALERÍA HORIZONTAL EN MOVIMIENTO */
-
-.marquee {
-  width: 100%;
-  overflow: hidden;
-  padding: 35px 0 40px;
-}
-
-.marquee-track {
-  position: relative;
-	display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  width: max-content;
-
-  animation: tattoo-marquee 70s linear infinite;
-
-  will-change: transform;
-}
-
-/* Cada fotografía conserva el tamaño anterior */
-
-.marquee-card {
-  position: relative;
-  isolation: isolate;
-  display: block;
-  flex: 0 0 clamp(250px, 28vw, 380px);
-  color: #f5f5f5;
-  text-decoration: none;
-}
-
-/* Fotografía y resplandor */
-
-.tattoo-image {
-  position: relative;
-  height: clamp(250px, 42vw, 570px);
-  overflow: hidden;
-  background: #171717;
-
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0);
-
-  transition:
-    box-shadow 0.35s ease,
-    transform 0.35s ease;
-}
-
-.tattoo-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-
-  transition:
-    transform 0.5s ease,
-    filter 0.35s ease;
-}
-
-/* Número sobre la imagen */
-
-.image-number {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  color: #fff;
-  font-size: 11px;
-  pointer-events: none;
-}
-
-/* Información debajo de cada fotografía */
-
-.tattoo-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-
-  padding-top: 15px;
-
-  color: #999;
-  font-size: 9px;
-  letter-spacing: 1.3px;
-}
-
-/* Resplandor al pasar el ratón */
-
-@media (hover: hover) and (pointer: fine) {
-  .marquee-card:hover {
-  z-index: 10;
-}
-
-.marquee-card:hover .tattoo-image {
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.65),
-    0 0 20px rgba(255, 255, 255, 0.3),
-    0 0 45px rgba(255, 255, 255, 0.2),
-    0 0 70px rgba(255, 255, 255, 0.1);
-
-  transform: translateY(-3px);
-}
-
-  .marquee-card:hover .tattoo-image img {
-    transform: scale(1.025);
-    filter: brightness(1.06);
-  }
-}
-
-/* Pie de la galería */
-
-.marquee-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-
-  margin-top: 15px;
-
-  color: #888;
-  font-size: 9px;
-  letter-spacing: 1.3px;
-}
-
-/* Movimiento continuo de una secuencia a la siguiente */
-
-@keyframes tattoo-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 9px));
-  }
-}
-/* Adaptación a móviles */
-
-@media (max-width: 700px) {
-  .marquee-card {
-  position: relative;
-  isolation: isolate;
-}
-
-  .tattoo-image {
-    height: 105vw;
-    max-height: 560px;
-  }
-
-  .marquee-track {
-    gap: 14px;
-    animation-duration: 55s;
-  }
-
-  .marquee-footer {
-    font-size: 8px;
-  }
-}
-
-/* Respetar la preferencia de movimiento reducido */
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-  }
-
-  .marquee-track {
-    animation: none;
-    will-change: auto;
-  }
-
-  .marquee-card {
-    flex-basis: clamp(250px, 28vw, 380px);
-  }
-}
 </style>
-
-<script>
-  const cards = Array.from(
-    document.querySelectorAll<HTMLElement>(".tattoo-card"),
-  );
-
-  const dots = Array.from(
-    document.querySelectorAll<HTMLButtonElement>(".dot"),
-  );
-
-  const counter = document.querySelector<HTMLElement>("#counter");
-  const previousButton = document.querySelector<HTMLButtonElement>(".previous");
-  const nextButton = document.querySelector<HTMLButtonElement>(".next");
-
-  let currentIndex = 0;
-
-  function showSlide(index: number) {
-    currentIndex = (index + cards.length) % cards.length;
-
-    cards.forEach((card, i) => {
-      card.classList.toggle("active", i === currentIndex);
-    });
-
-    dots.forEach((dot, i) => {
-      const active = i === currentIndex;
-
-      dot.classList.toggle("active", active);
-      dot.setAttribute("aria-pressed", String(active));
-    });
-
-    if (counter) {
-      counter.textContent =
-        `${String(currentIndex + 1).padStart(2, "0")} / ` +
-        `${String(cards.length).padStart(2, "0")}`;
-    }
-  }
-
-  previousButton?.addEventListener("click", () => {
-    showSlide(currentIndex - 1);
-  });
-
-  nextButton?.addEventListener("click", () => {
-    showSlide(currentIndex + 1);
-  });
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      showSlide(index);
-    });
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      showSlide(currentIndex - 1);
-    }
-
-    if (event.key === "ArrowRight") {
-      showSlide(currentIndex + 1);
-    }
-  });
-</script>
